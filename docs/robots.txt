@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://crocobite.github.io/job-hunt-agent-skills/sitemap.xml

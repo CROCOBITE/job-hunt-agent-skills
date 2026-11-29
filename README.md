@@ -56,8 +56,13 @@ Give the model [AGENTS.md](AGENTS.md) plus the skill files you need, or paste th
 ## Respect the sites
 Use these skills in your own signed-in browser, at a human pace, within each site's terms. No scraping APIs, no bulk bots. If a site shows a CAPTCHA or rate limit, the agent stops.
 
+## 🤲 A waqf for the sake of God
+This project is free and open source, offered as a **waqf (charitable endowment) for the sake of God**. If it helped you, help others: send your improvements, and please **remember us in your prayers**.
+
+🌐 Website: https://crocobite.github.io/job-hunt-agent-skills/
+
 ## Contributing
-New job sites (Glassdoor, Naukrigulf, GulfTalent, Forasna, Akhtaboot, …), new countries and translations are very welcome. Copy a `site-*` folder, keep the same sections, open a pull request.
+See [CONTRIBUTING.md](CONTRIBUTING.md). New job sites (Glassdoor, Naukrigulf, GulfTalent, Forasna, Akhtaboot, …), new countries and translations are very welcome. Copy a `site-*` folder, keep the same sections, open a pull request.
 
 ## Credits
 Created by **Walid (walid dot link)** with Claude. MIT licensed. Help someone get hired today. 🤝

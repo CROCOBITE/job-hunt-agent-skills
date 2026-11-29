@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وكيل البحث عن وظيفة بالذكاء الاصطناعي | Job Hunt Agent Skills — مجاني ومفتوح المصدر</title>
+<meta name="description" content="مهارات مجانية مفتوحة المصدر بالعربية والإنجليزية تحوّل Claude أو أي ذكاء اصطناعي إلى وكالة توظيف شخصية: تبحث في LinkedIn ووظف وبيت.كوم وIndeed، وتقدّم بسرعة بشرية وبإجابات صادقة، وتتابع طلباتك. وقف لله تعالى.">
+<meta name="keywords" content="وظائف, البحث عن عمل, وظائف مصر, وظائف السعودية, سيرة ذاتية, ATS, ذكاء اصطناعي, Claude, ChatGPT, LinkedIn Easy Apply, Wuzzuf, وظف, Bayt, بيت.كوم, Indeed, job search AI, AI job application agent, open source, Arabic">
+<meta name="author" content="walid dot link">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://crocobite.github.io/job-hunt-agent-skills/">
+<meta name="theme-color" content="#0e7a5f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Job Hunt Agent Skills">
+<meta property="og:title" content="وكيل البحث عن وظيفة بالذكاء الاصطناعي — مجاني ومفتوح المصدر">
+<meta property="og:description" content="حوّل Claude أو أي ذكاء اصطناعي إلى مسؤول توظيف شخصي: يبحث ويقدّم ويتابع ويكتب لك تقريرًا يوميًا. بالعربية والإنجليزية. وقف لله تعالى.">
+<meta property="og:url" content="https://crocobite.github.io/job-hunt-agent-skills/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Job Hunt Agent Skills — free, open-source AI recruiter">
+<meta name="twitter:description" content="Open-source skills (Arabic + English) that turn Claude or any AI into your personal HR agency.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7a5f'/%3E%3Cpath d='M18 40l10 8 18-30' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareSourceCode","name":"Job Hunt Agent Skills","alternateName":"وكيل البحث عن وظيفة","description":"Open-source AI skills in Arabic and English that turn Claude or any AI model into a personal HR agency: job search, applications at a human pace, CV tailoring, screening Q&A bank, salary strategy and a bilingual tracker.","codeRepository":"https://github.com/CROCOBITE/job-hunt-agent-skills","url":"https://crocobite.github.io/job-hunt-agent-skills/","license":"https://opensource.org/licenses/MIT","inLanguage":["ar","en"],"programmingLanguage":"Markdown","isAccessibleForFree":true,"keywords":"job search, AI agent, Claude, Arabic, Egypt, Saudi Arabia, LinkedIn, Wuzzuf, Bayt, Indeed","author":{"@type":"Person","name":"walid dot link"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"هل المشروع مجاني؟","acceptedAnswer":{"@type":"Answer","text":"نعم، مجاني بالكامل ومفتوح المصدر بترخيص MIT، وهو وقف لله تعالى."}},
+{"@type":"Question","name":"هل يعمل مع ChatGPT وGemini؟","acceptedAnswer":{"@type":"Answer","text":"نعم. المهارات ملفات Markdown عادية، وملف AGENTS.md يشرح القواعد لأي نموذج ذكاء اصطناعي."}},
+{"@type":"Question","name":"هل بياناتي آمنة؟","acceptedAnswer":{"@type":"Answer","text":"المستودع لا يحتوي أي بيانات شخصية. ملفك الشخصي وسيرتك وسجل طلباتك تبقى عندك ومستبعدة من الرفع."}},
+{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, open source (MIT) and offered as a waqf, a charitable endowment for the sake of God."}}
+]}]}
+</script>
+<style>
+/* Layout: a calm editorial page — green "waqf" accent, Kufi display type, RTL-first with an English toggle */
+:root{
+  --bg:#f7f8f4; --paper:#ffffff; --ink:#13201b; --mut:#5a6b63; --line:#dfe6df;
+  --accent:#0e7a5f; --accent-ink:#ffffff; --accent-soft:#e2f1ea; --gold:#b8860b; --gold-soft:#fbf3dc;
+  --font-display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-latin:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0d1512; --paper:#141f1a; --ink:#e7efe9; --mut:#9db0a6; --line:#25332c;
+  --accent:#3ccf9e; --accent-ink:#06231a; --accent-soft:#16332a; --gold:#e8b94a; --gold-soft:#302612; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 var(--font-body)}
+html[lang=en] body{font-family:var(--font-latin),var(--font-body);line-height:1.65}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1080px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:14px;height:60px}
+.brand{font:700 18px/1 var(--font-display);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:inline-grid;place-items:center;color:var(--accent-ink);font-style:normal;font-size:15px}
+nav .sp{flex:1}
+nav a.l{color:var(--mut);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font:600 15px/1 var(--font-body);text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lang{padding:7px 12px;font-size:14px}
+@media (max-width:640px){nav a.l{display:none}}
+
+.hero{padding-block:72px 56px}
+.waqf{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding:6px 14px;border-radius:999px;font-weight:600;font-size:15px}
+h1{font:700 clamp(34px,6.2vw,64px)/1.2 var(--font-display);margin:20px 0 14px;text-wrap:balance;max-width:17ch}
+html[lang=en] h1{font-family:var(--font-latin);letter-spacing:-.02em;max-width:20ch}
+.sub{font-size:clamp(17px,2.2vw,20px);color:var(--mut);max-width:60ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.chips li{font-size:14px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--paper)}
+
+section{padding-block:56px;border-top:1px solid var(--line)}
+h2{font:700 clamp(26px,3.6vw,36px)/1.3 var(--font-display);margin:0 0 8px;text-wrap:balance}
+html[lang=en] h2{font-family:var(--font-latin);letter-spacing:-.01em}
+.kicker{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.04em;margin:0 0 6px}
+.intro{color:var(--mut);max-width:62ch;margin:0 0 28px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s;padding:0;list-style:none}
+.flow li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;counter-increment:s;position:relative;min-width:0}
+.flow li::before{content:counter(s,arabic-indic);position:absolute;inset-inline-end:16px;top:12px;font:700 28px/1 var(--font-display);color:var(--accent-soft)}
+html[lang=en] .flow li::before{content:counter(s)}
+.flow b{display:block;font-size:18px;margin-bottom:4px}
+.flow p{margin:0;color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.card h3{margin:0 0 4px;font-size:18px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card code{direction:ltr;unicode-bidi:isolate;display:inline-block;margin-top:8px;font:500 12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.sites{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sites span{background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.ticks li{padding-inline-start:28px;position:relative}
+ul.ticks li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--accent);font-weight:700}
+ul.cross li::before{content:"✕";color:#c2473b}
+pre{direction:ltr;text-align:left;background:var(--ink);color:var(--bg);border-radius:14px;padding:16px;overflow:auto;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.waqfbox{background:linear-gradient(135deg,var(--accent-soft),var(--gold-soft));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,44px)}
+.waqfbox h2{max-width:22ch}
+.dua{font:500 clamp(20px,2.6vw,26px)/1.7 var(--font-display);margin:18px 0 22px;color:var(--ink)}
+html[lang=en] .dua{font-family:var(--font-latin)}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut)}
+footer{padding-block:36px 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer .w{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+[data-en]{display:none}
+html[lang=en] [data-ar]{display:none}
+html[lang=en] [data-en]{display:revert}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+ <div class="w">
+  <a class="brand" href="#top"><i>✓</i><span data-ar>وكيل الوظائف</span><span data-en>Job Hunt Agent</span></a>
+  <span class="sp"></span>
+  <a class="l" href="#how"><span data-ar>كيف يعمل</span><span data-en>How it works</span></a>
+  <a class="l" href="#skills"><span data-ar>المهارات</span><span data-en>Skills</span></a>
+  <a class="l" href="#contribute"><span data-ar>شارك معنا</span><span data-en>Contribute</span></a>
+  <button class="btn lang" id="lang" type="button" aria-label="Switch language">English</button>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="w">
+  <span class="waqf">🤲 <span data-ar>مجاني ومفتوح المصدر · وقف لله تعالى</span><span data-en>Free &amp; open source · a waqf for the sake of God</span></span>
+  <h1><span data-ar>وكالة توظيف كاملة… داخل الذكاء الاصطناعي، ومجانًا لكل باحث عن عمل</span><span data-en>Your personal AI recruiter, free for every job seeker</span></h1>
+  <p class="sub"><span data-ar>مهارات جاهزة بالعربية والإنجليزية تجعل Claude أو أي ذكاء اصطناعي يعمل كمسؤول توظيف وسكرتير وكاتب سير ذاتية لك: يبحث في LinkedIn ووظف وبيت.كوم وIndeed، ويقدّم بسرعة بشرية وبإجابات صادقة، ثم يكتب لك تقريرًا يوميًا.</span><span data-en>Ready-made skills in Arabic and English that make Claude or any AI act as your recruiter, secretary and CV writer. It searches LinkedIn, Wuzzuf, Bayt and Indeed, applies at a human pace with truthful answers, and writes you a daily brief.</span></p>
+  <div class="cta">
+   <a class="btn pri" href="https://github.com/CROCOBITE/job-hunt-agent-skills"><span data-ar>احصل عليه من GitHub</span><span data-en>Get it on GitHub</span> ↗</a>
+   <a class="btn" href="https://github.com/CROCOBITE/job-hunt-agent-skills/archive/refs/heads/main.zip"><span data-ar>تنزيل ZIP</span><span data-en>Download ZIP</span></a>
+   <a class="btn" href="#how"><span data-ar>شاهد كيف يعمل</span><span data-en>See how it works</span></a>
+  </div>
+  <ul class="chips">
+   <li>13 <span data-ar>مهارة</span><span data-en>skills</span></li>
+   <li><span data-ar>عربي + إنجليزي</span><span data-en>Arabic + English</span></li>
+   <li>Claude · ChatGPT · Gemini</li>
+   <li><span data-ar>مصر · الخليج · عن بُعد</span><span data-en>Egypt · Gulf · Remote</span></li>
+   <li>MIT</li>
+  </ul>
+ </div>
+</header>
+
+<main>
+<section id="how">
+ <div class="w">
+  <p class="kicker"><span data-ar>كيف يعمل</span><span data-en>HOW IT WORKS</span></p>
+  <h2><span data-ar>من أول سؤال حتى تقرير المدير</span><span data-en>From the first question to your daily brief</span></h2>
+  <p class="intro"><span data-ar>نفس الخطوات التي يتبعها مسؤول توظيف محترف، بالترتيب، مع توقف تلقائي عند أي شيء يحتاج قرارك.</span><span data-en>The same steps a good recruiter follows, in order, pausing for anything that needs your decision.</span></p>
+  <ol class="flow">
+   <li><b><span data-ar>مقابلة التعارف</span><span data-en>Intake interview</span></b><p><span data-ar>يسألك عن بياناتك وأهدافك وراتبك وقواعدك، ولا يخترع شيئًا.</span><span data-en>Asks for your details, goals, salary and rules. Never invents facts.</span></p></li>
+   <li><b><span data-ar>السيرة والراتب</span><span data-en>CV &amp; salary</span></b><p><span data-ar>نسخة سيرة لكل نوع وظيفة، ونطاق راتب واقعي ثابت في كل المواقع.</span><span data-en>A CV per role family and one realistic salary range used everywhere.</span></p></li>
+   <li><b><span data-ar>البحث والفرز</span><span data-en>Search &amp; filter</span></b><p><span data-ar>وظائف آخر ١٥ يومًا المناسبة لك فقط، ويتخطى ما قدّمت عليه.</span><span data-en>Only matching jobs from the last 15 days; skips what you already applied to.</span></p></li>
+   <li><b><span data-ar>التقديم الصادق</span><span data-en>Truthful applying</span></b><p><span data-ar>إجابات من بنك أسئلتك، بسرعة بشرية، و١٠–١٥ طلبًا للموقع يوميًا.</span><span data-en>Answers from your Q&amp;A bank, at a human pace, 10–15 per site per day.</span></p></li>
+   <li><b><span data-ar>تقرير المدير</span><span data-en>CEO brief</span></b><p><span data-ar>الفرص الساخنة، وما ينتظرك بالروابط، والرواتب، وتحضير المقابلات.</span><span data-en>Hot leads, what waits on you with links, salaries and interview prep.</span></p></li>
+  </ol>
+  <p style="margin-top:18px"><a href="https://github.com/CROCOBITE/job-hunt-agent-skills/blob/main/flowchart-ar.html"><span data-ar>المخطط الانسيابي الكامل بالعربية ↗</span><span data-en>Full flowchart (Arabic) ↗</span></a></p>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="w">
+  <p class="kicker"><span data-ar>المهارات</span><span data-en>THE SKILLS</span></p>
+  <h2><span data-ar>سبع مهارات أساسية + مهارة لكل موقع توظيف</span><span data-en>Seven core skills plus one per job site</span></h2>
+  <div class="grid" style="margin-top:22px">
+   <div class="card"><h3><span data-ar>مقابلة التعارف</span><span data-en>Onboarding interview</span></h3><p><span data-ar>يجمع ما تحتاجه النماذج ويحفظه في ملفك الخاص.</span><span data-en>Collects what forms need into your private profile.</span></p><code>onboarding-interview</code></div>
+   <div class="card"><h3><span data-ar>التقديم التلقائي</span><span data-en>Search autopilot</span></h3><p><span data-ar>بحث، فرز، تقديم، تسجيل — مع حدود أمان.</span><span data-en>Search, filter, apply, log — with safety limits.</span></p><code>job-search-autopilot</code></div>
+   <div class="card"><h3><span data-ar>تخصيص السيرة الذاتية</span><span data-en>CV tailoring</span></h3><p><span data-ar>نسخ متوافقة مع ATS دون أي ادعاء غير حقيقي.</span><span data-en>ATS-friendly versions with no invented claims.</span></p><code>cv-tailoring</code></div>
+   <div class="card"><h3><span data-ar>خطاب بأسلوبك</span><span data-en>Cover letter in your voice</span></h3><p><span data-ar>خطابات قصيرة تشبهك، لا تشبه الذكاء الاصطناعي.</span><span data-en>Short letters that sound like you, not an AI.</span></p><code>cover-letter-voice</code></div>
+   <div class="card"><h3><span data-ar>بنك الأسئلة</span><span data-en>Screening Q&amp;A bank</span></h3><p><span data-ar>أجب مرة واحدة، ويُدمج المتشابه ويُعاد استخدامه.</span><span data-en>Answer once; lookalike questions are merged and reused.</span></p><code>screening-qa-bank</code></div>
+   <div class="card"><h3><span data-ar>استراتيجية الراتب</span><span data-en>Salary strategy</span></h3><p><span data-ar>مقارنة بالسوق، والإفصاح عن نطاق واقعي يجلب مقابلات أكثر.</span><span data-en>Market benchmarks; a disclosed realistic range gets more interviews.</span></p><code>salary-strategy</code></div>
+   <div class="card"><h3><span data-ar>المتتبع وتقرير المدير</span><span data-en>Tracker &amp; CEO brief</span></h3><p><span data-ar>صفحة ثنائية اللغة، تُقرأ بصوت عالٍ، وتصدير JSON/CSV.</span><span data-en>Bilingual page, read-aloud, JSON/CSV export.</span></p><code>application-tracker</code></div>
+  </div>
+  <div class="sites" aria-label="Job sites"><span>LinkedIn</span><span>Wuzzuf · وظف</span><span>Bayt · بيت.كوم</span><span>Indeed</span><span>Workable</span><span data-ar>صفحات الشركات</span><span data-en>Company career pages</span></div>
+ </div>
+</section>
+
+<section>
+ <div class="w two">
+  <div class="card">
+   <h3><span data-ar>ما يفعله الوكيل</span><span data-en>What the agent does</span></h3>
+   <ul class="ticks">
+    <li><span data-ar>يقدّم بإجابات صادقة فقط</span><span data-en>Applies with truthful answers only</span></li>
+    <li><span data-ar>يختار السيرة المناسبة لكل وظيفة</span><span data-en>Picks the right CV for each job</span></li>
+    <li><span data-ar>يسجّل كل طلب ويكتب لك تقريرًا</span><span data-en>Logs every application and briefs you</span></li>
+    <li><span data-ar>يتوقف عند أي تحذير من الموقع</span><span data-en>Stops at any site warning</span></li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3><span data-ar>ما لا يفعله أبدًا</span><span data-en>What it never does</span></h3>
+   <ul class="ticks cross">
+    <li><span data-ar>كتابة كلمات المرور أو حل الكابتشا</span><span data-en>Type passwords or solve CAPTCHAs</span></li>
+    <li><span data-ar>إنشاء حسابات أو إرسال رسائل دون إذنك</span><span data-en>Create accounts or send messages without your OK</span></li>
+    <li><span data-ar>رفع بياناتك الشخصية إلى GitHub</span><span data-en>Upload your personal data to GitHub</span></li>
+    <li><span data-ar>التقديم العشوائي على وظائف لا تناسبك</span><span data-en>Spam jobs that don't fit you</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="start">
+ <div class="w two">
+  <div>
+   <p class="kicker"><span data-ar>ابدأ في دقيقتين</span><span data-en>START IN 2 MINUTES</span></p>
+   <h2><span data-ar>مع Claude أو أي ذكاء اصطناعي</span><span data-en>With Claude or any AI</span></h2>
+   <p class="intro"><span data-ar>Claude: أضف مجلدات <b>skills</b> كمهارات ثم قل «ابدأ البحث عن وظيفة». ChatGPT أو Gemini: أعطه ملف AGENTS.md مع المهارات التي تحتاجها.</span><span data-en>Claude: add the <b>skills</b> folders as skills, then say “Start my job hunt”. ChatGPT or Gemini: give it AGENTS.md plus the skills you need.</span></p>
+  </div>
+  <pre>git clone https://github.com/CROCOBITE/job-hunt-agent-skills
+cd job-hunt-agent-skills
+# Claude Code
+cp -r skills/* ~/.claude/skills/
+# then ask: "Start my job hunt"</pre>
+ </div>
+</section>
+
+<section id="contribute">
+ <div class="w">
+  <div class="waqfbox">
+   <p class="kicker"><span data-ar>وقف لله تعالى</span><span data-en>A WAQF FOR THE SAKE OF GOD</span></p>
+   <h2><span data-ar>هذا المشروع صدقة جارية لكل باحث عن عمل</span><span data-en>This project is an ongoing charity for every job seeker</span></h2>
+   <p class="intro"><span data-ar>المشروع مجاني بالكامل وسيبقى مجانيًا. إن أفادك، ساعد غيرك: ارفع تعديلاتك وتحسيناتك، أضف موقع توظيف من بلدك، صحّح ترجمة، أو شارك الرابط مع من يبحث عن عمل.</span><span data-en>It is completely free and will stay free. If it helped you, help others: send your improvements, add a job site from your country, fix a translation, or share the link with someone looking for work.</span></p>
+   <p class="dua"><span data-ar>ولا تنسونا من صالح دعائكم 🤲<br>اللهم اجعله في ميزان حسناتنا، وارزق كل باحث عن عمل رزقًا حلالًا طيبًا.</span><span data-en>And please remember us in your prayers 🤲<br>May it be counted among our good deeds, and may every job seeker find good, honest work.</span></p>
+   <div class="cta">
+    <a class="btn pri" href="https://github.com/CROCOBITE/job-hunt-agent-skills/fork"><span data-ar>ارفع تعديلاتك (Fork + Pull Request)</span><span data-en>Send your improvements (Fork + PR)</span> ↗</a>
+    <a class="btn" href="https://github.com/CROCOBITE/job-hunt-agent-skills/issues/new"><span data-ar>اقترح فكرة أو أبلغ عن مشكلة</span><span data-en>Suggest an idea or report a problem</span> ↗</a>
+    <a class="btn" href="https://github.com/CROCOBITE/job-hunt-agent-skills"><span data-ar>ضع نجمة ⭐</span><span data-en>Give it a star ⭐</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="w">
+  <p class="kicker"><span data-ar>أسئلة شائعة</span><span data-en>FAQ</span></p>
+  <h2><span data-ar>قبل أن تبدأ</span><span data-en>Before you start</span></h2>
+  <details><summary><span data-ar>هل هو مجاني فعلًا؟</span><span data-en>Is it really free?</span></summary><p><span data-ar>نعم، مفتوح المصدر بترخيص MIT، ووقف لله تعالى. لا اشتراكات ولا إعلانات.</span><span data-en>Yes. Open source under MIT, offered as a waqf. No subscriptions, no ads.</span></p></details>
+  <details><summary><span data-ar>هل يعمل مع ChatGPT وGemini؟</span><span data-en>Does it work with ChatGPT and Gemini?</span></summary><p><span data-ar>نعم. المهارات ملفات Markdown، وملف AGENTS.md يشرح القواعد لأي نموذج. أفضل تجربة تقديم تلقائي تكون مع ذكاء اصطناعي يتحكم في المتصفح.</span><span data-en>Yes. The skills are Markdown and AGENTS.md explains the rules to any model. Fully automatic applying works best with an AI that can control a browser.</span></p></details>
+  <details><summary><span data-ar>هل سيُحظر حسابي؟</span><span data-en>Will my account get banned?</span></summary><p><span data-ar>المهارات مبنية لتعمل بسرعة بشرية، بحد يومي، وتتوقف عند أي تحذير، وداخل شروط المواقع. التزم بهذه القواعد.</span><span data-en>The skills work at a human pace with daily limits, stop at any warning and stay within each site's terms. Keep to those rules.</span></p></details>
+  <details><summary><span data-ar>هل أفصح عن راتبي؟</span><span data-en>Should I disclose my salary?</span></summary><p><span data-ar>غالبًا نعم: نطاق واقعي مبني على السوق يجلب مقابلات أكثر من «قابل للتفاوض»، بشرط أن تستخدم نفس الأرقام في كل المواقع.</span><span data-en>Usually yes: a realistic, market-based range gets more interviews than "negotiable", as long as you use the same figures on every site.</span></p></details>
+  <details><summary><span data-ar>أين تُحفظ بياناتي؟</span><span data-en>Where is my data kept?</span></summary><p><span data-ar>في ملفاتك أنت فقط (profile.yaml وسجل الطلبات)، وهي مستبعدة من الرفع إلى GitHub.</span><span data-en>Only in your own files (profile.yaml and the log), which are excluded from GitHub.</span></p></details>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="w">
+  <span>Job Hunt Agent Skills · MIT · <span data-ar>صُنع بواسطة walid dot link مع Claude</span><span data-en>Made by walid dot link with Claude</span></span>
+  <a href="https://github.com/CROCOBITE/job-hunt-agent-skills">github.com/CROCOBITE/job-hunt-agent-skills</a>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var b=document.getElementById('lang'),h=document.documentElement;
+ function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';try{localStorage.setItem('lang',l)}catch(e){}}
+ var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+ var q=new URLSearchParams(location.search).get('lang');
+ set(q==='en'||q==='ar'?q:(saved||'ar'));
+ b.addEventListener('click',function(){set(h.lang==='ar'?'en':'ar')});
+})();
+</script>
+</body>
+</html>
