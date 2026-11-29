@@ -1,0 +1,5 @@
+[
+ {"id":1,"status":"in_consideration","company":"Example Health Tech","role":"Senior Project Manager","role_family":"Project Manager","portal":"Wuzzuf","location":"Alexandria, on-site","job_url":"https://wuzzuf.net/","cv_used":"Project Manager CV","applied_at":"2026-11-20","questions":[{"q":"Expected salary","a":"50,000–65,000 EGP net per month"},{"q":"Notice period","a":"1 month"}],"note":"Shows In Consideration"},
+ {"id":2,"status":"submitted","company":"Sample Fintech","role":"Scrum Master","role_family":"Scrum Master","portal":"LinkedIn","location":"Cairo, hybrid","job_url":"https://www.linkedin.com/jobs/","cv_used":"Scrum Master CV","applied_at":"2026-11-21","questions":[{"q":"Do you have PSM I?","a":"No"}],"note":""},
+ {"id":3,"status":"needs_you","company":"Demo Software","role":"Product Owner","role_family":"Product Owner","portal":"Bayt","location":"Remote, Egypt","job_url":"https://www.bayt.com/","cv_used":"Product Owner CV","applied_at":"2026-11-22","questions":[],"note":"Voice question — candidate must record"}
+]

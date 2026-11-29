@@ -1,0 +1,302 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Application Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--mut:#667085;--line:#e6e8ef;--blue:#4285F4;--green:#34A853;--amber:#F9AB00;--red:#EA4335;--chip:#eef2ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#171b24;--ink:#e8eaf0;--mut:#98a2b3;--line:#262c38;--chip:#1e2533}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#171b24;--ink:#e8eaf0;--mut:#98a2b3;--line:#262c38;--chip:#1e2533}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,"Segoe UI",system-ui,sans-serif}
+html[dir=rtl] body{font-family:Cairo,Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:0}.sub{color:var(--mut)}
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}.hd .sub{margin:4px 0 0}.hd .sp{flex:1}
+.logo{width:84px;height:84px;flex:none;border:3px solid #4285F4;border-radius:10px;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;font:700 22px/22px Dubai,"Segoe UI",system-ui,sans-serif;direction:ltr}
+.logo span:nth-child(1){color:#4285F4}.logo span:nth-child(2){color:#EA4335}.logo span:nth-child(3){color:#34A853}
+.bar{height:4px;display:flex;border-radius:4px;overflow:hidden;margin-bottom:18px}.bar i{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:10px;cursor:pointer;font:inherit;font-size:13px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;align-items:center}.tb{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:10px;cursor:pointer;font:600 14px inherit;font-family:inherit}.tb.on{background:var(--ink);color:var(--bg)}
+.tabs .sp{flex:1}
+.ql{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.ql a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.k b{font-size:28px;display:block}.k span{color:var(--mut);font-size:12px;letter-spacing:.03em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.tools input{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.f{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}.f.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.list{display:grid;gap:10px}
+.c{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--green);border-radius:12px;padding:12px 16px}.c.voice{border-inline-start-color:var(--amber)}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}.role{font-weight:600}.co{color:var(--mut)}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.st{font-weight:600}.st.ok{color:var(--green)}.st.w{color:var(--amber)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.n{color:var(--mut);margin-top:6px;font-size:13px}
+a{color:var(--blue);text-decoration:none}.go{font-size:13px;font-weight:600}
+.qa{margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.qh{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:6px;gap:6px}.qh .acts{display:flex;gap:6px}
+.q{font-weight:600;margin-top:6px}.an{color:var(--mut);white-space:pre-wrap}
+.cp{border:1px solid var(--blue);background:transparent;color:var(--blue);border-radius:8px;padding:3px 10px;cursor:pointer;font:inherit;font-size:12px}.cp.ok{background:var(--green);border-color:var(--green);color:#fff}
+.say{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 9px;cursor:pointer;font:inherit;font-size:12px}.say.on{background:var(--red);color:#fff;border-color:var(--red)}
+.stars{color:var(--amber);letter-spacing:1px;white-space:nowrap}.grp{font-size:17px;margin:18px 0 8px}.alt{color:var(--mut);font-size:12px;margin-top:4px}
+.sec{margin:22px 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}.sec small{color:var(--mut);font-weight:400;font-size:13px}.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}.p-r{background:var(--red)}.p-a{background:var(--amber)}.p-g{background:var(--green)}.p-b{background:var(--blue)}.li{padding:8px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.prof .panel h3{display:flex;justify-content:space-between}.small{font-size:12px;color:var(--mut)}.joblist{max-height:260px;overflow:auto;margin-top:8px;font-size:13px}.joblist div{padding:4px 0;border-bottom:1px dashed var(--line)}.empty{color:var(--mut);text-align:center;padding:30px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.panel h3{margin:0 0 10px;font-size:15px}
+.hb{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:5px 0}.hb .tr{background:var(--chip);border-radius:6px;height:14px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:6px}.hb .v{text-align:end;font-variant-numeric:tabular-nums}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12px;direction:ltr;text-align:left;max-height:320px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:start}
+.note{font-size:12px;color:var(--mut)}
+</style></head><body><div class="wrap">
+<div class="hd"><div class="logo" aria-label="your logo here"><span>your</span><span>logo</span><span>here</span></div><div><h1 data-i="title"></h1><div class="sub" data-i="subtitle"></div></div><div class="sp"></div><button class="btn" id="lang">العربية</button></div>
+<div class="bar"><i style="background:#4285F4"></i><i style="background:#EA4335"></i><i style="background:#F9AB00"></i><i style="background:#34A853"></i></div>
+<div class="tabs"><button class="tb on" data-t="ceo" data-i="tabCeo"></button><button class="tb" data-t="log" data-i="tabLog"></button><button class="tb" data-t="bank" data-i="tabBank"></button><button class="tb" data-t="dash" data-i="tabDash"></button><span class="sp"></span><button class="say" id="sayTab" data-i="readTab"></button></div>
+
+<div id="v-ceo"></div>
+<div id="v-log" hidden>
+ <div class="ql" id="ql"></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="tools"><input id="q"><div class="chips" id="fs"></div><div class="chips" id="ss"></div></div>
+ <div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="cp" id="all" data-i="copyAll"></button></div>
+ <div class="list" id="list"></div>
+</div>
+<div id="v-bank" hidden>
+ <div class="tools"><input id="bq"><div class="chips" id="br"></div><div class="chips" id="bp"></div></div>
+ <p class="sub" id="bsum" style="margin:0 0 12px"></p><div class="list" id="bank"></div>
+</div>
+<div id="v-dash" hidden>
+ <div class="kpis" id="dk"></div>
+ <div class="grid2"><div class="panel"><h3 data-i="bySite"></h3><div id="c1"></div></div><div class="panel"><h3 data-i="byRole"></h3><div id="c2"></div></div></div>
+ <div class="grid2"><div class="panel"><h3 data-i="byLoc"></h3><div id="c3"></div></div><div class="panel"><h3 data-i="topQ"></h3><div id="c4"></div></div></div>
+ <div class="panel" style="margin-bottom:12px"><h3 data-i="dbTitle"></h3><p class="note" data-i="dbNote"></p>
+  <div class="tools"><button class="btn pri" id="dlj" data-i="dlJson"></button><button class="btn" id="dlc" data-i="dlCsv"></button><button class="btn" id="cpj" data-i="cpJson"></button><a class="btn" href="../templates/applications.example.json" target="_blank" data-i="openJson"></a></div>
+  <h3 data-i="schema" style="margin-top:14px"></h3><table id="sch"></table>
+  <h3 data-i="sample" style="margin-top:14px"></h3><pre id="smp"></pre>
+ </div>
+ <div class="panel"><h3 data-i="buildTitle"></h3><pre id="flow"></pre></div>
+</div>
+</div>
+<script>
+/* ==== EDIT YOUR DATA HERE ==== */
+/* Everything between this comment and the "END EDIT" comment is example data about a fictional
+   candidate. Replace it with your own. Each text has an en and an ar version. Tags: g=HOT, r=URGENT, a=THIS WEEK, b=INFO. */
+
+/* Your applications. s: "submitted" | "voice" (voice = waiting on you). See ../templates/applications.example.json */
+const D=[
+ {"s": "submitted", "c": "Example Health Tech", "site": "LinkedIn", "r": "Project Manager – Healthcare Platform", "l": "Cairo, Egypt", "link": "https://www.linkedin.com/jobs/", "a": [["How many years of experience do you have as a Project Manager?", "7"], ["Do you hold a PMP certification?", "No. I am preparing for the exam and plan to sit it soon."], ["What are your salary expectations?", "50,000–65,000 EGP net per month"], ["What is your notice period?", "30 days"], ["What is your English level?", "Fluent (C1), written and spoken"], ["Are you comfortable working on-site in Cairo?", "Yes, I live in Cairo and can work on-site or hybrid."]], "n": "Easy Apply. Recruiter viewed the application."},
+ {"s": "submitted", "c": "Sample Fintech", "site": "Wuzzuf", "r": "Product Owner – Payments", "l": "Giza, Egypt", "link": "https://wuzzuf.net/jobs/", "a": [["How many years of experience do you have as a Product Owner?", "2"], ["Expected monthly salary (numeric, EGP)", "57000"], ["What is your notice period?", "30 days"], ["What is your English level?", "Fluent (C1), written and spoken"], ["Are you comfortable working on-site in Cairo?", "Yes, I live in Cairo and can work on-site or hybrid."]], "n": "In consideration on Wuzzuf."},
+ {"s": "submitted", "c": "Demo Software", "site": "Bayt", "r": "Scrum Master", "l": "Riyadh, KSA", "link": "https://www.bayt.com/en/jobs/", "a": [["How many years of Scrum Master experience do you have?", "3"], ["What are your salary expectations (SAR per month)?", "SAR 11,000–14,000 net per month"], ["What is your notice period?", "30 days"], ["Are you willing to relocate?", "Yes, with a relocation package."], ["What is your English level?", "Fluent (C1), written and spoken"]], "n": "Applied with the Scrum Master CV."},
+ {"s": "submitted", "c": "Nile Cloud Labs", "site": "Workable", "r": "Scrum Master (Remote)", "l": "Remote", "link": "https://jobs.workable.com/", "a": [["How many years of Scrum Master experience do you have?", "3"], ["What are your salary expectations?", "50,000–65,000 EGP net per month"], ["When can you start?", "30 days after a signed offer"], ["What is your English level?", "Fluent (C1), written and spoken"]], "n": "Workable confirmed the submission by email."},
+ {"s": "submitted", "c": "Delta Logistics Demo", "site": "Indeed", "r": "Senior Project Manager", "l": "Alexandria, Egypt", "link": "https://www.indeed.com/", "a": [["How many years of experience do you have as a Project Manager?", "7"], ["Do you hold a PMP certification?", "No. I am preparing for the exam and plan to sit it soon."], ["Expected monthly salary (numeric, EGP)", "57000"], ["What is your notice period?", "30 days"], ["Are you comfortable working on-site in Cairo?", "Yes, I live in Cairo and can work on-site or hybrid."]], "n": ""},
+ {"s": "submitted", "c": "Placeholder Digital Bank", "site": "LinkedIn", "r": "Product Owner – Mobile Banking", "l": "Dubai, UAE", "link": "https://www.linkedin.com/jobs/", "a": [["How many years of experience do you have as a Product Owner?", "2"], ["What are your salary expectations?", "50,000–65,000 EGP net per month"], ["What is your notice period?", "30 days"], ["Are you willing to relocate?", "Yes, with a relocation package."], ["What is your English level?", "Fluent (C1), written and spoken"]], "n": "Awaiting a reply."},
+ {"s": "submitted", "c": "Acme Retail Tech", "site": "Wuzzuf", "r": "Agile Scrum Master", "l": "Cairo, Egypt", "link": "https://wuzzuf.net/jobs/", "a": [["How many years of Scrum Master experience do you have?", "3"], ["Expected monthly salary (numeric, EGP)", "57000"], ["When can you start?", "30 days after a signed offer"], ["What is your English level?", "Fluent (C1), written and spoken"], ["Are you comfortable working on-site in Cairo?", "Yes, I live in Cairo and can work on-site or hybrid."]], "n": "Employer viewed the application."},
+ {"s": "submitted", "c": "Sample Telecom Group", "site": "Bayt", "r": "IT Project Manager", "l": "Jeddah, KSA", "link": "https://www.bayt.com/en/jobs/", "a": [["How many years of experience do you have as a Project Manager?", "7"], ["Do you hold a PMP certification?", "No. I am preparing for the exam and plan to sit it soon."], ["What are your salary expectations (SAR per month)?", "SAR 11,000–14,000 net per month"], ["Are you willing to relocate?", "Yes, with a relocation package."]], "n": ""},
+ {"s": "submitted", "c": "Example Insurtech", "site": "Indeed", "r": "Product Owner", "l": "Abu Dhabi, UAE", "link": "https://www.indeed.com/", "a": [["How many years of experience do you have as a Product Owner?", "2"], ["What are your salary expectations?", "50,000–65,000 EGP net per month"], ["What is your notice period?", "30 days"], ["Are you willing to relocate?", "Yes, with a relocation package."]], "n": "Company asked for a portfolio link."},
+ {"s": "submitted", "c": "Pyramid Apps Demo", "site": "Workable", "r": "Project Manager (Remote)", "l": "Remote", "link": "https://jobs.workable.com/", "a": [["How many years of experience do you have as a Project Manager?", "7"], ["Do you hold a PMP certification?", "No. I am preparing for the exam and plan to sit it soon."], ["Expected monthly salary (numeric, EGP)", "57000"], ["When can you start?", "30 days after a signed offer"], ["What is your English level?", "Fluent (C1), written and spoken"]], "n": ""},
+ {"s": "submitted", "c": "Red Sea Digital Sample", "site": "LinkedIn", "r": "Project Management Office Lead", "l": "Riyadh, KSA", "link": "https://www.linkedin.com/jobs/", "a": [], "n": "CV only, no screening questions."},
+ {"s": "submitted", "c": "Demo Edutech", "site": "Wuzzuf", "r": "Product Owner – Learning Platform", "l": "Alexandria, Egypt", "link": "https://wuzzuf.net/jobs/", "a": [["How many years of experience do you have as a Product Owner?", "2"], ["Expected monthly salary (numeric, EGP)", "57000"], ["What is your notice period?", "30 days"], ["Are you comfortable working on-site in Cairo?", "Yes, I live in Cairo and can work on-site or hybrid."]], "n": "Alexandria roles are rare, so follow up."},
+ {"s": "voice", "c": "Oasis Software Sample", "site": "Indeed", "r": "Scrum Master", "l": "Dubai, UAE", "link": "https://www.indeed.com/", "a": [["How many years of Scrum Master experience do you have?", "3"], ["What are your salary expectations?", "50,000–65,000 EGP net per month"]], "n": "Needs a recorded voice answer. Do this one yourself."},
+ {"s": "voice", "c": "Cairo Cloud Example", "site": "Bayt", "r": "Project Manager – Cloud Migration", "l": "Cairo, Egypt", "link": "https://www.bayt.com/en/jobs/", "a": [["How many years of experience do you have as a Project Manager?", "7"], ["Do you hold a PMP certification?", "No. I am preparing for the exam and plan to sit it soon."]], "n": "Account creation and a video question are pending."},
+ {"s": "voice", "c": "Sample Logistics Hub", "site": "LinkedIn", "r": "Scrum Master (Remote)", "l": "Remote", "link": "https://www.linkedin.com/jobs/", "a": [["How many years of Scrum Master experience do you have?", "3"]], "n": "Waiting on your answer to the contract-length question."}
+];
+
+/* Quick links shown above the Applications tab: [English label, Arabic label, url] */
+const LINKS=[["LinkedIn jobs","وظائف لينكدإن","https://www.linkedin.com/jobs/"],["Wuzzuf applications","طلبات وظف","https://wuzzuf.net/applications"],["Bayt","بيت.كوم","https://www.bayt.com/"],["Indeed","إنديد","https://www.indeed.com/"],["Workable jobs","ووركابل","https://jobs.workable.com/"]];
+
+/* Hot leads: replies, interviews, views */
+const HOT=[
+ {tag:'g',en:'Project Manager at Example Health Tech (Cairo): recruiter viewed your application on LinkedIn. Keep your phone on.',ar:'مدير مشروعات في Example Health Tech (القاهرة): المسؤول عن التوظيف شاهد طلبك على لينكدإن. أبقِ هاتفك متاحًا.',link:'https://www.linkedin.com/jobs/'},
+ {tag:'b',en:'Sample Fintech: Product Owner application is "In consideration" on Wuzzuf.',ar:'Sample Fintech: طلب برودكت أونر «قيد الدراسة» على وظف.',link:'https://wuzzuf.net/applications'},
+ {tag:'b',en:'Nile Cloud Labs: Scrum Master (remote), Workable confirmed your submission.',ar:'Nile Cloud Labs: سكرم ماستر (عن بُعد)، ووركابل أكد تقديمك.',link:'https://jobs.workable.com/'}];
+
+/* To-do: things only you can do */
+const TODO=[
+ {tag:'r',en:'Sample Logistics Hub Scrum Master (remote, 6-month contract): confirm you accept the contract length, then submit.',ar:'Sample Logistics Hub سكرم ماستر (عن بُعد، عقد 6 شهور): أكّد موافقتك على مدة العقد ثم قدّم.',link:'https://www.linkedin.com/jobs/'},
+ {tag:'r',en:'LinkedIn may still send an OLD CV. Upload the current PDFs in Job application settings.',ar:'قد يرسل لينكدإن سيرتك القديمة. ارفع الملفات الحالية من إعدادات التقديم.',link:'https://www.linkedin.com/jobs/application-settings/'},
+ {tag:'a',en:'Oasis Software Sample (Dubai, Indeed): record the voice answer for the Scrum Master application.',ar:'Oasis Software Sample (دبي، إنديد): سجّل الإجابة الصوتية لطلب سكرم ماستر.',link:'https://www.indeed.com/'},
+ {tag:'a',en:'Cairo Cloud Example (Bayt): create the candidate account and answer the video question.',ar:'Cairo Cloud Example (بيت.كوم): أنشئ حساب المرشح وأجب عن سؤال الفيديو.',link:'https://www.bayt.com/'},
+ {tag:'a',en:'Demo Software (Riyadh): reply to the recruiter message about relocation.',ar:'Demo Software (الرياض): ردّ على رسالة المسؤول عن التوظيف بخصوص الانتقال.',link:'https://www.bayt.com/'},
+ {tag:'b',en:'Nile Cloud Labs careers page: create a candidate account to see other open roles.',ar:'صفحة وظائف Nile Cloud Labs: أنشئ حساب مرشح لرؤية بقية الوظائف.',link:'https://jobs.workable.com/'}];
+
+/* Market benchmarks (public salary data with sources). These are EGYPT figures:
+   refresh them for your own country, currency and seniority before relying on them. */
+const MARKET=[
+ {role:'IT Project Manager',ar:'مدير مشروعات تقنية',range:'26,222 – 109,162',src:'Paylab Egypt (fewer than 20 respondents)',url:'https://www.paylab.com/eg/salaryinfo/information-technology/it-project-manager?lang=en'},
+ {role:'IT Project Manager (experienced)',ar:'مدير مشروعات تقنية (خبرة)',range:'≈ 27,000 avg (EGP 323,950/yr)',src:'PayScale Egypt, 17 profiles, Mar 2026',url:'https://www.payscale.com/research/EG/Job=Project_Manager%2C_Information_Technology_(IT)/Salary/0467d7d5/Experienced'},
+ {role:'Scrum Master',ar:'سكرم ماستر',range:'19,302 – 76,381',src:'Paylab Egypt',url:'https://www.paylab.com/eg/salaryinfo/information-technology/scrum-master?lang=en'},
+ {role:'Product Owner',ar:'برودكت أونر',range:'15,387 – 64,955',src:'Paylab Egypt, 27 respondents',url:'https://www.paylab.com/eg/salaryinfo/management/product-owner?lang=en'}];
+
+/* CV gaps versus the market */
+const GAPS=[
+ {en:'PMP: asked in several applications and answered "No" each time. Often the biggest single filter.',ar:'شهادة PMP: طُلبت في عدة طلبات وكانت الإجابة «لا». غالبًا أكبر عائق منفرد.'},
+ {en:'PSM I / CSM: Scrum Master and Product Owner posts often expect a Scrum certificate.',ar:'PSM I / CSM: وظائف سكرم ماستر وبرودكت أونر تتوقع غالبًا شهادة سكرم.'},
+ {en:'ERP platforms: some PM posts are ERP-implementation roles.',ar:'أنظمة ERP: بعض وظائف مدير المشروعات هي تنفيذ أنظمة ERP.'},
+ {en:'Domain: fintech and banking appear often in the listings.',ar:'المجال: التقنية المالية والبنوك تتكرر كثيرًا في الإعلانات.'},
+ {en:'Tool years: remote international roles often ask for 5+ years of Jira.',ar:'سنوات الأدوات: الوظائف الدولية عن بُعد تطلب غالبًا 5+ سنوات Jira.'}];
+
+/* Where to apply next */
+const NEXT=[
+ {en:'Play to your strongest domain (for example healthcare IT) and search its keywords on every portal.',ar:'اعتمد على مجالك الأقوى (مثل تقنية المعلومات الصحية) وابحث بكلماته على كل المواقع.'},
+ {en:'Wuzzuf gives the clearest feedback (viewed / in consideration). Aim for a steady number of quality applications per day.',ar:'وظف يعطي أوضح ردود (مشاهدة / قيد الدراسة). استهدف عددًا ثابتًا من الطلبات الجيدة يوميًا.'},
+ {en:'Home city and remote first: local roles are rare but often convert best.',ar:'مدينتك والعمل عن بُعد أولًا: الوظائف المحلية نادرة لكنها غالبًا الأنجح.'},
+ {en:'Company career portals with many PM roles need accounts you create yourself.',ar:'بوابات الشركات التي بها وظائف كثيرة تحتاج حسابات تنشئها بنفسك.'},
+ {en:'Pick ONE salary story and use it everywhere (see the salary note).',ar:'اختر رقم راتب واحدًا واستخدمه في كل مكان (انظر ملاحظة الراتب).'}];
+
+/* Interview prep for your best leads */
+const PREP=[
+ {for:'Example Health Tech: Project Manager',en:['Walk me through a project you delivered end to end: scope, plan, risks, result.','How do you report status to senior management?','A team member keeps missing deadlines. What do you do?','How do you handle a scope change from a client mid-project?'],ar:['احكِ عن مشروع نفّذته من البداية للنهاية: النطاق، الخطة، المخاطر، النتيجة.','كيف ترفع تقارير الحالة للإدارة العليا؟','عضو فريق يتأخر باستمرار. ماذا تفعل؟','كيف تتعامل مع تغيير النطاق من العميل أثناء المشروع؟']},
+ {for:'Sample Fintech: Product Owner',en:['How do you prioritise a backlog when stakeholders disagree?','How do you write a user story with acceptance criteria?','Which product metrics would you track for a payments feature?'],ar:['كيف ترتّب الباك لوج عندما يختلف أصحاب المصلحة؟','كيف تكتب قصة مستخدم بمعايير قبول؟','ما مقاييس المنتج التي ستتابعها لميزة مدفوعات؟']},
+ {for:'Nile Cloud Labs: Scrum Master',en:['How do you protect the sprint from mid-sprint requests?','What metrics do you track (velocity, carry-over) and how do you use them?','How do you coach a team that is new to Scrum?'],ar:['كيف تحمي السبرنت من الطلبات المفاجئة؟','ما المقاييس التي تتابعها وكيف تستخدمها؟','كيف تدرّب فريقًا جديدًا على سكرم؟']}];
+/* ==== END EDIT ==== */
+
+const T={en:{title:"Job Application Tracker",subtitle:"Sara Ahmed · Project Manager · Scrum Master · Product Owner — Egypt, KSA, UAE & remote",tabCeo:"CEO Brief",tabLog:"Applications",tabBank:"Q&A Bank",tabDash:"Dashboard & Data",readTab:"🔊 Read this tab",stop:"⏹ Stop",copyAll:"Copy all Q&A",copy:"Copy",copied:"Copied ✓",say:"🔊",search:"Search company, role, location…",bsearch:"Search questions or answers…",all:"All",submitted:"Submitted",needs:"Needs you",total:"Total tracked",waiting:"Waiting on you",topSites:"Top sites",openJob:"Open job post ↗",qa:"Questions & answers",noq:"No screening questions — CV only.",best:"Best answer to reuse",look:"Lookalikes",used:"Used for",asked:"asked",bsum:(u,a)=>`${u} unique questions (lookalikes merged) from ${a} answers. ★ = how often it was asked.`,none:"No matches",bySite:"Applications by job portal",byRole:"Applications by role family",byLoc:"Top locations",topQ:"Most-asked questions",dbTitle:"Use this page as a database",dbNote:"Every application is one record. Download it as JSON or CSV, or open the example JSON file to see the format. Edit the dataset at the top of this page's script to use your own data.",dlJson:"Download JSON",dlCsv:"Download CSV",cpJson:"Copy JSON",openJson:"Open example JSON ↗",schema:"Record schema",sample:"Sample record",buildTitle:"Blueprint: build your own auto-apply tool",questions:"questions",sites:"Portals",roles:"Role families",withQ:"With screening Q&A"},
+ar:{title:"متتبع طلبات التوظيف",subtitle:"سارة أحمد · مدير مشروعات · سكرم ماستر · برودكت أونر — مصر والسعودية والإمارات والعمل عن بُعد",tabCeo:"ملخص المدير",tabLog:"الطلبات",tabBank:"بنك الأسئلة والأجوبة",tabDash:"لوحة البيانات",readTab:"🔊 اقرأ هذا التبويب",stop:"⏹ إيقاف",copyAll:"نسخ كل الأسئلة والأجوبة",copy:"نسخ",copied:"تم النسخ ✓",say:"🔊",search:"ابحث بالشركة أو الوظيفة أو المكان…",bsearch:"ابحث في الأسئلة أو الأجوبة…",all:"الكل",submitted:"تم التقديم",needs:"يحتاجك",total:"إجمالي الطلبات",waiting:"في انتظارك",topSites:"أكثر المواقع",openJob:"افتح إعلان الوظيفة ↗",qa:"الأسئلة والأجوبة",noq:"لا توجد أسئلة — السيرة الذاتية فقط.",best:"أفضل إجابة لإعادة الاستخدام",look:"أسئلة مشابهة",used:"استُخدمت في",asked:"مرة",bsum:(u,a)=>`${u} سؤالًا فريدًا (بعد دمج المتشابه) من ${a} إجابة. ★ = عدد مرات تكرار السؤال.`,none:"لا توجد نتائج",bySite:"الطلبات حسب موقع التوظيف",byRole:"الطلبات حسب نوع الوظيفة",byLoc:"أكثر الأماكن",topQ:"أكثر الأسئلة تكرارًا",dbTitle:"استخدم هذه الصفحة كقاعدة بيانات",dbNote:"كل طلب توظيف هو سجل واحد. نزّل البيانات بصيغة JSON أو CSV، أو افتح ملف JSON التجريبي لترى الصيغة. عدّل البيانات في أعلى سكربت هذه الصفحة لاستخدام بياناتك.",dlJson:"تنزيل JSON",dlCsv:"تنزيل CSV",cpJson:"نسخ JSON",openJson:"فتح ملف JSON التجريبي ↗",schema:"هيكل السجل",sample:"مثال لسجل",buildTitle:"المخطط: ابنِ أداة التقديم التلقائي الخاصة بك",questions:"سؤال",sites:"المواقع",roles:"أنواع الوظائف",withQ:"طلبات بها أسئلة"}};
+const ROLE_AR={"Project Manager / PMO":"مدير مشروعات / PMO","Scrum Master":"سكرم ماستر","Product Owner":"برودكت أونر","Business Development":"تطوير الأعمال"};
+let L='en';const t=k=>T[L][k];const rl=r=>L==='ar'?(ROLE_AR[r]||r):r;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const roleOf=r=>{r=r.toLowerCase();return /scrum|agile/.test(r)?'Scrum Master':/product/.test(r)?'Product Owner':/account|business dev|sales/.test(r)?'Business Development':'Project Manager / PMO'};
+D.forEach((x,i)=>{x.id=i+1;x.family=roleOf(x.r)});
+const lab=s=>s==='voice'?t('needs'):t('submitted');
+
+/* speech: Claude voice (tts capability) with browser fallback */
+let speaking=null,TTS=null,DL=null;
+(async()=>{try{TTS=await window.claude?.use?.("tts")}catch(e){}try{DL=await window.claude?.use?.("downloads")}catch(e){}})();
+const btnIdle=b=>{if(b){b.classList.remove('on');b.textContent=b.id==='sayTab'?t('readTab'):t('say')}};
+function chunks(text){const out=[];let cur='';text.split(/(?<=[.!?\n])\s+/).forEach(p=>{if((cur+' '+p).length>1800){if(cur)out.push(cur);cur=p.slice(0,1800)}else cur=cur?cur+' '+p:p});if(cur)out.push(cur);return out}
+async function speak(text,btn){
+ if(speaking===btn){try{TTS&&TTS.stop()}catch(e){}window.speechSynthesis&&speechSynthesis.cancel();btnIdle(btn);speaking=null;return}
+ if(speaking){try{TTS&&TTS.stop()}catch(e){}window.speechSynthesis&&speechSynthesis.cancel();btnIdle(speaking)}
+ speaking=btn;if(btn){btn.classList.add('on');btn.textContent=t('stop')}
+ const ar=L==='ar';
+ if(TTS){try{await TTS.speak(chunks(text).map(x=>ar&&/[\u0600-\u06ff]/.test(x)?{text:x,language:'ar'}:{text:x}))}catch(e){}if(speaking===btn){btnIdle(btn);speaking=null}return}
+ const ss=window.speechSynthesis;if(!ss){btnIdle(btn);speaking=null;return}
+ ss.cancel();const parts=chunks(text);let i=0;
+ const next=()=>{if(speaking!==btn)return;if(i>=parts.length){btnIdle(btn);speaking=null;return}const u=new SpeechSynthesisUtterance(parts[i++]);u.lang=ar?'ar-EG':'en-US';const v=ss.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(ar?'ar':'en'));if(v)u.voice=v;u.onend=next;u.onerror=()=>{btnIdle(btn);speaking=null};ss.speak(u)};next()}
+async function copy(txt,b){try{await navigator.clipboard.writeText(txt)}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}if(b){const o=b.textContent;b.textContent=t('copied');b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1500)}}
+function chips(el,vals,cur,set,fmt=v=>v){el.innerHTML='';vals.forEach(v=>{const b=document.createElement('button');b.className='f'+(v===cur?' on':'');b.textContent=v==='All'?t('all'):fmt(v);b.onclick=()=>set(v);el.appendChild(b)})}
+
+/* tab 1 */
+let site='All',st='All';
+const txtJob=x=>`${x.c} — ${x.r} (${x.site}, ${x.l})\n`+(x.a&&x.a.length?x.a.map(p=>`Q: ${p[0]}\nA: ${p[1]}`).join('\n\n'):'No screening questions — CV only.');
+function kpis(el){const sub=D.filter(x=>x.s!=='voice').length,sites={};D.forEach(x=>sites[x.site]=(sites[x.site]||0)+1);
+ const top=Object.entries(sites).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]+' '+e[1]).join(' · ');
+ el.innerHTML=`<div class="k"><b>${D.length}</b><span>${t('total')}</span></div><div class="k"><b style="color:var(--green)">${sub}</b><span>${t('submitted')}</span></div><div class="k"><b style="color:var(--amber)">${D.length-sub}</b><span>${t('waiting')}</span></div><div class="k"><b style="font-size:15px;padding-top:8px;direction:ltr">${top}</b><span>${t('topSites')}</span></div>`}
+function draw(){ql.innerHTML=LINKS.map(l=>`<a href="${l[2]}" target="_blank">${L==='ar'?l[1]:l[0]} ↗</a>`).join('');kpis(kpisEl);
+ q.placeholder=t('search');chips(fs,['All',...new Set(D.map(x=>x.site))],site,v=>{site=v;draw()});chips(ss,['All','submitted','voice'],st,v=>{st=v;draw()},v=>lab(v));
+ const qq=q.value.toLowerCase();
+ const r=D.filter(x=>(site==='All'||x.site===site)&&(st==='All'||(st==='voice')===(x.s==='voice'))&&(!qq||(x.c+x.r+x.l+x.site).toLowerCase().includes(qq))).reverse();
+ list.innerHTML=r.length?r.map(x=>`<div class="c ${x.s==='voice'?'voice':''}"><div class="top"><div><div class="role">${esc(x.r)}</div><div class="co">${esc(x.c)}</div></div><div class="st ${x.s==='voice'?'w':'ok'}">${lab(x.s)}</div></div>
+ <div class="meta"><span class="tag">${esc(x.site)}</span><span class="tag">${esc(x.l)}</span><span class="tag">${esc(rl(x.family))}</span>${x.link?`<a class="go" href="${esc(x.link)}" target="_blank">${t('openJob')}</a>`:''}</div>${x.n?`<div class="n">${esc(x.n)}</div>`:''}
+ <div class="qa"><div class="qh"><span>${t('qa')}</span><span class="acts"><button class="say" data-say="j${x.id}">${t('say')}</button><button class="cp" data-cp="j${x.id}">${t('copy')}</button></span></div>${x.a&&x.a.length?x.a.map(p=>`<div class="q">Q: ${esc(p[0])}</div><div class="an">A: ${esc(p[1])}</div>`).join(''):`<div class="an">${t('noq')}</div>`}</div></div>`).join(''):`<div class="empty">${t('none')}</div>`}
+
+/* tab 2 */
+const STOP=new Set('a an the you your do have are is of in to for and or with on at as by this that what how why when which yes no be can will any years year our we us it'.split(' '));
+const toks=s=>new Set(s.toLowerCase().replace(/[^a-z0-9؀-ۿ ]+/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w)));
+const sim=(a,b)=>{let i=0;a.forEach(w=>{if(b.has(w))i++});return i/Math.max(1,a.size+b.size-i)};
+const bestA=g=>{const ex=g.items.filter(i=>i.q===g.q);return (ex.length?ex:g.items)[(ex.length?ex:g.items).length-1].a};
+const B=[];D.forEach(x=>(x.a||[]).forEach(([qq,a])=>{const tk=toks(qq);let g=B.find(g=>g.role===x.family&&sim(g.t,tk)>=0.6);if(!g){g={role:x.family,q:qq,t:tk,items:[]};B.push(g)}g.items.push({q:qq,a,c:x.c,r:x.r,site:x.site})}));
+B.forEach((g,i)=>g.id=i);
+const stars=n=>'★'.repeat(Math.min(5,n))+'☆'.repeat(Math.max(0,5-Math.min(5,n)));
+let brole='All',bport='All',G=[];
+function bdraw(){bq.placeholder=t('bsearch');chips(br,['All',...new Set(B.map(g=>g.role))],brole,v=>{brole=v;bdraw()},rl);chips(bp,['All',...new Set(D.filter(x=>x.a&&x.a.length).map(x=>x.site))],bport,v=>{bport=v;bdraw()});
+ const qq=bq.value.toLowerCase();
+ G=B.map(g=>({...g,items:g.items.filter(i=>bport==='All'||i.site===bport)})).filter(g=>g.items.length&&(brole==='All'||g.role===brole)&&(!qq||g.items.some(i=>(i.q+i.a).toLowerCase().includes(qq)))).sort((a,b)=>b.items.length-a.items.length);
+ bsum.textContent=t('bsum')(G.length,G.reduce((n,g)=>n+g.items.length,0));
+ const roles=[...new Set(G.map(g=>g.role))];
+ bank.innerHTML=G.length?roles.map(r=>`<h2 class="grp">${esc(rl(r))}</h2>`+G.filter(g=>g.role===r).map(g=>{const last={a:bestA(g)};const alts=[...new Set(g.items.map(i=>i.q))].filter(v=>v!==g.q);const sites=[...new Set(g.items.map(i=>i.site))].join(', ');
+ return `<div class="c"><div class="top"><div class="role">${esc(g.q)}</div><span class="stars" title="${g.items.length}">${stars(g.items.length)} ${g.items.length}×</span></div><div class="meta"><span class="tag">${esc(sites)}</span></div>${alts.length?`<div class="alt">${t('look')}: ${alts.map(esc).join(' · ')}</div>`:''}<div class="qa"><div class="qh"><span>${t('best')}</span><span class="acts"><button class="say" data-say="b${g.id}">${t('say')}</button><button class="cp" data-cp="b${g.id}">${t('copy')}</button></span></div><div class="an">${esc(last.a)}</div><div class="alt">${t('used')}: ${g.items.map(i=>esc(i.c+' – '+i.r)).join(' · ')}</div></div></div>`}).join('')).join(''):`<div class="empty">${t('none')}</div>`}
+const txtBank=g=>`Q: ${g.q}\nA: ${bestA(g)}`;
+
+/* tab 3 */
+const count=f=>{const m={};D.forEach(x=>{const k=f(x);m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const COLS=['#4285F4','#EA4335','#F9AB00','#34A853','#8E63CE','#00A3A3','#E8710A'];
+const bars=(rows,fmt=v=>v)=>{const mx=Math.max(...rows.map(r=>r[1]),1);return rows.map((r,i)=>`<div class="hb"><span>${esc(fmt(r[0]))}</span><span class="tr"><i style="width:${r[1]/mx*100}%;background:${COLS[i%COLS.length]}"></i></span><span class="v">${r[1]}</span></div>`).join('')};
+const locKey=x=>{const l=x.l.toLowerCase();return /remote/.test(l)?'Remote':/alex/.test(l)?'Alexandria':/cairo|maadi|nasr|heliopolis|shorouk|obour/.test(l)?'Cairo':/giza|mohandessin|october|dokki/.test(l)?'Giza':/ksa|riyadh|jeddah|saudi/.test(l)?'Saudi Arabia':/uae|dubai|abu dhabi/.test(l)?'UAE':'Other'};
+const LOC_AR={Remote:'عن بُعد',Alexandria:'الإسكندرية',Cairo:'القاهرة',Giza:'الجيزة','Saudi Arabia':'السعودية',UAE:'الإمارات',Other:'أخرى'};
+const RECORDS=()=>D.map(x=>({id:x.id,status:x.s,company:x.c,role:x.r,role_family:x.family,portal:x.site,location:x.l,location_group:locKey(x),job_url:x.link,note:x.n,questions:(x.a||[]).map(p=>({q:p[0],a:p[1]}))}));
+const SCHEMA=[["id","number","Unique record id"],["status","submitted | applied | voice","voice = waiting on you"],["company","string",""],["role","string","Job title as posted"],["role_family","PM/PMO | Scrum Master | Product Owner | BD","Auto-classified"],["portal","LinkedIn | Wuzzuf | Indeed | Bayt | …","Where you applied"],["location","string","As posted"],["location_group","Remote | Alexandria | Cairo | Giza | KSA | UAE | Other",""],["job_url","url",""],["note","string","Status notes"],["questions","[{q,a}]","Screening questions and answers given"]];
+const FLOW=`1. SOURCE    → Search portals (LinkedIn / Wuzzuf / Bayt / Indeed) by keyword + date + location
+2. FILTER    → Keep roles where role_family matches and location_group ∈ {Remote, Alexandria, Cairo, Giza}
+3. DEDUPE    → Skip if company+role already exists in your applications JSON
+4. CV PICK   → role_family → CV file (PM / Scrum Master / Product Owner)
+5. ANSWER    → For each screening question, find the closest match in the Q&A bank
+               (token overlap ≥ 0.6, same role_family) and reuse its answer; flag unknowns
+6. HUMAN     → Pause for passwords, CAPTCHAs, voice questions, new accounts
+7. SUBMIT    → Human pace: 20–40 s between jobs, ≤ 12–15 per portal per day
+8. LOG       → Append a record with the schema above; save the JSON
+
+Load the data:   fetch('applications.json').then(r => r.json())`;
+function dash(){const withQ=D.filter(x=>x.a&&x.a.length).length;
+ dk.innerHTML=`<div class="k"><b>${D.length}</b><span>${t('total')}</span></div><div class="k"><b>${new Set(D.map(x=>x.site)).size}</b><span>${t('sites')}</span></div><div class="k"><b>${withQ}</b><span>${t('withQ')}</span></div><div class="k"><b>${B.length}</b><span>${t('tabBank')}</span></div>`;
+ c1.innerHTML=bars(count(x=>x.site));c2.innerHTML=bars(count(x=>x.family),rl);c3.innerHTML=bars(count(locKey),v=>L==='ar'?LOC_AR[v]:v);
+ c4.innerHTML=bars(B.slice().sort((a,b)=>b.items.length-a.items.length).slice(0,7).map(g=>[g.q.length>40?g.q.slice(0,38)+'…':g.q,g.items.length]));
+ sch.innerHTML=SCHEMA.map(r=>`<tr><td><code>${r[0]}</code></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+ smp.textContent=JSON.stringify(RECORDS().find(r=>r.questions.length>2)||RECORDS()[0],null,2);flow.textContent=FLOW}
+async function save(name,txt,btn){
+ if(DL){try{await DL.save({filename:name,data:txt});return}catch(e){if(e&&e.code==='declined')return}}
+ try{const type=/\.csv$/.test(name)?'text/csv':'application/json';const blob=new Blob([txt],{type:type+';charset=utf-8'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);return}catch(e){}
+ copy(txt,btn)}
+const csv=()=>{const rows=RECORDS();const h=['id','status','company','role','role_family','portal','location','location_group','job_url','note','questions'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return '﻿'+h.join(',')+'\n'+rows.map(r=>h.map(k=>q(k==='questions'?r.questions.map(x=>'Q: '+x.q+' | A: '+x.a).join(' || '):r[k])).join(',')).join('\n')};
+dlj.onclick=e=>save('job-applications.json',JSON.stringify(RECORDS(),null,2),e.target);dlc.onclick=e=>save('job-applications.csv',csv(),e.target);cpj.onclick=e=>copy(JSON.stringify(RECORDS(),null,2),e.target);
+
+
+/* ===== CEO BRIEF ===== */
+const W2=(en,ar)=>L==='ar'?ar:en;
+function salaryMine(){const v=[];D.forEach(x=>(x.a||[]).forEach(([q,a])=>{if(/salar|pay|compens/i.test(q)&&/egp|^\s*\d/i.test(a)&&!/usd|sar|aed/i.test(q+a)){const m=a.match(/\d[\d,]{3,}/g)||[];if(m.length!==1)return;const n=+m[0].replace(/,/g,'');if(n>=10000&&n<=200000)v.push({n,q,c:x.c})}}));return v}
+const li=(it)=>`<div class="li"><span class="pill p-${it.tag}">${it.tag==='r'?W2('URGENT','عاجل'):it.tag==='a'?W2('THIS WEEK','هذا الأسبوع'):it.tag==='g'?W2('HOT','ساخن'):W2('INFO','معلومة')}</span> ${esc(W2(it.en,it.ar))} ${it.link?`<a href="${it.link}" target="_blank">${W2('Open ↗','افتح ↗')}</a>`:''}</div>`;
+function ceo(){const el=document.getElementById('v-ceo');
+ const sub=D.filter(x=>x.s!=='voice').length;
+ const fams=['Project Manager / PMO','Scrum Master','Product Owner'];
+ const mine=salaryMine();const nums=mine.map(m=>m.n).sort((a,b)=>a-b);const avg=nums.length?Math.round(nums.reduce((a,b)=>a+b,0)/nums.length):0;
+ const lows=[...new Set(nums)];
+ // master Q&A across all roles (merge lookalikes ignoring role)
+ const TOPIC=[['Salary (current / expected)','الراتب (الحالي / المتوقع)',/salar|pay\b|compens|package/i],['Notice period / start date','فترة الإشعار / تاريخ البدء',/notice|start|join/i],['Years of experience','سنوات الخبرة',/years|experience/i],['Location / work mode','المكان / نظام العمل',/locat|office|remote|relocat|commut|on-?site|hybrid/i],['Certifications (PMP / PSM)','الشهادات (PMP / PSM)',/pmp|psm|csm|certif/i],['Language','اللغة',/english|arabic|language/i],['Education','التعليم',/bachelor|degree|grade|universit/i]];
+ const M=[];B.forEach(g=>{g.items.forEach(it=>{const tp=TOPIC.find(x=>x[2].test(it.q));let m=tp?M.find(m=>m.topic===tp[0]):M.find(m=>!m.topic&&sim(m.t,toks(it.q))>=0.75);if(!m){m=tp?{topic:tp[0],q:W2(tp[0],tp[1]),t:new Set(),items:[],vars:new Set()}:{q:it.q,t:toks(it.q),items:[],vars:new Set()};M.push(m)}m.items.push(it);m.vars.add(it.q)})});
+ M.sort((a,b)=>b.items.length-a.items.length);
+ const wz=M.filter(m=>m.items.some(i=>i.site==='Wuzzuf'));
+ el.innerHTML=`
+ <div class="kpis"><div class="k"><b>${D.length}</b><span>${t('total')}</span></div><div class="k"><b style="color:var(--green)">${sub}</b><span>${t('submitted')}</span></div><div class="k"><b style="color:var(--red)">${TODO.filter(x=>x.tag==='r').length}</b><span>${W2('Urgent for you','عاجل لك')}</span></div><div class="k"><b style="color:var(--green)">${HOT.length}</b><span>${W2('Hot leads','فرص ساخنة')}</span></div></div>
+
+ <h2 class="sec">☀️ ${W2('Secretary: your briefing','السكرتيرة: ملخصك اليومي')} <small>${W2('read this first','اقرأ هذا أولًا')}</small></h2>
+ <div class="grid2"><div class="panel"><h3>${W2('Hot leads','فرص ساخنة')}</h3>${HOT.map(li).join('')}</div><div class="panel"><h3>${W2('Waiting on you','في انتظارك')}</h3>${TODO.map(li).join('')}</div></div>
+
+ <h2 class="sec">💰 ${W2('HR: salary intelligence','الموارد البشرية: تحليل الرواتب')} <small>${W2('EGP / month, gross unless stated','جنيه شهريًا، إجمالي ما لم يُذكر')}</small></h2>
+ <div class="grid2"><div class="panel"><h3>${W2('Market benchmarks (example: Egypt)','متوسطات السوق (مثال: مصر)')}</h3><table>${MARKET.map(m=>`<tr><td><b>${esc(W2(m.role,m.ar))}</b><div class="small"><a href="${m.url}" target="_blank">${esc(m.src)} ↗</a></div></td><td style="white-space:nowrap">${m.range}</td></tr>`).join('')}</table><p class="small">${W2('Self-reported salary sites; small samples. Use as a range, not a promise. These are Egypt examples: refresh them for your own country.','بيانات من مواقع رواتب بعينات صغيرة. استخدمها كنطاق تقريبي. هذه أمثلة من مصر: حدّثها لبلدك.')}</p></div>
+ <div class="panel"><h3>${W2('What you told employers','ما أخبرت به أصحاب العمل')}</h3><div class="kpis" style="margin:0 0 8px"><div class="k"><b>${avg?avg.toLocaleString():'—'}</b><span>${W2('Average figure you gave (EGP)','متوسط الأرقام التي ذكرتها')}</span></div><div class="k"><b style="font-size:16px">${lows.length?lows[0].toLocaleString()+' – '+lows[lows.length-1].toLocaleString():'—'}</b><span>${W2('Lowest – highest','الأقل – الأعلى')}</span></div></div>
+ ${lows.length>1?`<div class="li"><span class="pill p-r">${W2('WARNING','تنبيه')}</span> ${W2(`Your answers use different figures on different sites (${lows.map(n=>n.toLocaleString()).join(', ')}). Recruiters compare. Pick one current and one expected figure and keep them everywhere.`,`إجاباتك تستخدم أرقامًا مختلفة على مواقع مختلفة (${lows.map(n=>n.toLocaleString()).join('، ')}). المسؤولون يقارنون. اختر رقمًا واحدًا للحالي وواحدًا للمتوقع والتزم بهما.`)}</div>`:`<div class="li"><span class="pill p-g">${W2('OK','جيد')}</span> ${W2('Your salary answers use one consistent figure. Keep it the same on every site.','إجابات الراتب لديك تستخدم رقمًا واحدًا متسقًا. أبقِه كما هو على كل المواقع.')}</div>`}
+ <div class="li"><span class="pill p-b">${W2('ADVICE','نصيحة')}</span> ${W2('Compare your expected figure with the benchmark ranges on the left. Choose a figure inside the range for your seniority and use it on every form. Refresh the benchmarks for your own country.','قارن رقمك المتوقع بنطاقات السوق على اليسار. اختر رقمًا داخل نطاق خبرتك واستخدمه في كل النماذج. حدّث المتوسطات لبلدك.')}</div></div></div>
+
+ <h2 class="sec">🧠 ${W2('Recruiter: master Q&A','المسؤول عن التوظيف: بنك الأسئلة الموحّد')} <small>${W2(`${M.length} questions after merging duplicates across all roles`,`${M.length} سؤالًا بعد دمج المكرر في كل الوظائف`)}</small></h2>
+ <div class="panel"><h3>${W2('Top 12 — answer these once, reuse forever','أهم 12 سؤالًا — أجب مرة واستخدمها دائمًا')}</h3>${M.slice(0,12).map((m,i)=>`<div class="li"><b>${i+1}. ${esc(m.q)}</b> <span class="stars">${stars(m.items.length)} ${m.items.length}×</span><div class="small">${W2('Sites','المواقع')}: ${esc([...new Set(m.items.map(x=>x.site))].join(', '))}</div>${m.topic?`<div class="small">${W2('Asked as','صيغ السؤال')}: ${esc([...m.vars].slice(0,6).join(' · '))}</div><div class="an">${[...new Set(m.items.map(i=>i.a))].slice(-4).map(a=>'A: '+esc(a)).join('<br>')}</div>`:`<div class="an">A: ${esc(m.items[m.items.length-1].a)}</div>`}</div>`).join('')}
+ <p class="small">${W2(`Wuzzuf repeats its standard questions — ${wz.length} unique Wuzzuf questions are in the bank. Full list with copy buttons: Q&A Bank tab.`,`وظف يكرر نفس الأسئلة — ${wz.length} سؤالًا فريدًا من وظف في البنك. القائمة الكاملة مع أزرار النسخ في تبويب بنك الأسئلة.`)}</p></div>
+
+ <h2 class="sec">📂 ${W2('Recruiter: combined role profiles','المسؤول عن التوظيف: ملفات الوظائف المجمّعة')}</h2>
+ <div class="prof">${fams.map(f=>{const J=D.filter(x=>x.family===f);const loc=count.call(null,x=>0);const L2={};J.forEach(x=>{const k=locKey(x);L2[k]=(L2[k]||0)+1});const P={};J.forEach(x=>P[x.site]=(P[x.site]||0)+1);
+  const Q=B.filter(g=>g.role===f).sort((a,b)=>b.items.length-a.items.length).slice(0,5);
+  const fit={"Project Manager / PMO":[W2('Strong: delivery planning, status reporting, KPIs, stakeholder management','قوة: تخطيط التسليم، تقارير الحالة، مؤشرات الأداء، إدارة أصحاب المصلحة'),W2('Gap: PMP certificate, ERP experience, posts asking for 8+ years','فجوة: شهادة PMP، خبرة ERP، وظائف تطلب 8+ سنوات')],"Scrum Master":[W2('Strong: running sprints, Jira, coaching distributed teams','قوة: إدارة السبرنت، Jira، تدريب فرق موزعة'),W2('Gap: PSM/CSM certificate, 5+ years of Jira asks','فجوة: شهادة PSM/CSM، طلب 5+ سنوات Jira')],"Product Owner":[W2('Strong: backlog ownership, client-facing delivery, user stories','قوة: إدارة الباك لوج، التعامل مع العملاء، قصص المستخدم'),W2('Gap: formal PO title, fintech or data domain, CSPO','فجوة: لقب برودكت أونر رسمي، مجال التقنية المالية أو البيانات، CSPO')]}[f];
+  return `<div class="panel"><h3><span>${esc(rl(f))}</span><span class="tag">${J.length} ${W2('posts','وظيفة')}</span></h3>
+  <div class="small">${W2('Where','الأماكن')}: ${Object.entries(L2).sort((a,b)=>b[1]-a[1]).map(e=>(L==='ar'?LOC_AR[e[0]]:e[0])+' '+e[1]).join(' · ')}</div>
+  <div class="small">${W2('Portals','المواقع')}: ${Object.entries(P).sort((a,b)=>b[1]-a[1]).map(e=>e[0]+' '+e[1]).join(' · ')}</div>
+  <div class="li"><span class="pill p-g">${W2('FIT','ملاءمة')}</span> ${fit[0]}</div><div class="li"><span class="pill p-a">${W2('GAP','فجوة')}</span> ${fit[1]}</div>
+  <div class="small" style="margin-top:6px"><b>${W2('Most-asked here','الأكثر سؤالًا هنا')}:</b> ${Q.map(g=>esc(g.q)+' ('+g.items.length+'×)').join(' · ')||'—'}</div>
+  <div class="joblist">${J.slice().reverse().map(x=>`<div>${x.link?`<a href="${esc(x.link)}" target="_blank">${esc(x.r)}</a>`:esc(x.r)} — ${esc(x.c)} <span class="small">(${esc(x.site)}, ${esc(x.l)})</span></div>`).join('')}</div></div>`}).join('')}</div>
+
+ <h2 class="sec">🎯 ${W2('Senior HR: recommendations','مدير الموارد البشرية: توصيات')}</h2>
+ <div class="grid2"><div class="panel"><h3>${W2('CV gaps vs the market','فجوات السيرة الذاتية مقابل السوق')}</h3>${GAPS.map(g=>`<div class="li">• ${esc(W2(g.en,g.ar))}</div>`).join('')}</div>
+ <div class="panel"><h3>${W2('Where to apply next','أين تقدّم بعد ذلك')}</h3>${NEXT.map(g=>`<div class="li">• ${esc(W2(g.en,g.ar))}</div>`).join('')}<div class="li"><a href="https://wuzzuf.net/search/jobs/?q=project%20manager" target="_blank">Wuzzuf PM ↗</a> · <a href="https://www.linkedin.com/jobs/search/?keywords=IT%20project%20manager&f_TPR=r604800" target="_blank">LinkedIn IT PM (7 days) ↗</a> · <a href="https://www.bayt.com/en/egypt/jobs/project-manager-jobs/" target="_blank">Bayt PM ↗</a> · <a href="https://jobs.workable.com/" target="_blank">Workable ↗</a> · <a href="https://www.indeed.com/" target="_blank">Indeed ↗</a></div></div></div>
+ <div class="panel"><h3>${W2('Interview prep for your best leads','تحضير المقابلات لأفضل الفرص')}</h3><div class="grid2" style="margin:0">${PREP.map(p=>`<div><b>${esc(p.for)}</b>${(L==='ar'?p.ar:p.en).map(q=>`<div class="li">• ${esc(q)}</div>`).join('')}</div>`).join('')}</div>
+ <p class="small">${W2('Prepare each answer as a 60-second story: situation → what you did → result with a number.','جهّز كل إجابة كقصة مدتها 60 ثانية: الموقف ← ما فعلته ← النتيجة برقم.')}</p></div>`}
+
+/* events */
+const kpisEl=document.getElementById('kpis');
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cp]'),s=e.target.closest('[data-say]');
+ if(c){const k=c.dataset.cp;copy(k[0]==='j'?txtJob(D[+k.slice(1)-1]):txtBank(B[+k.slice(1)]),c)}
+ if(s){const k=s.dataset.say;speak(k[0]==='j'?txtJob(D[+k.slice(1)-1]).replace(/\bQ:/g,'Question:').replace(/\bA:/g,'Answer:'):txtBank(B[+k.slice(1)]).replace(/\bQ:/,'Question:').replace(/\bA:/,'Answer:'),s)}});
+document.getElementById('all').onclick=e=>copy(D.slice().reverse().map(txtJob).join('\n\n────────\n\n'),e.target);
+q.oninput=draw;bq.oninput=bdraw;
+let tab='ceo';
+document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x===b));['ceo','log','bank','dash'].forEach(v=>document.getElementById('v-'+v).hidden=v!==tab);if(speaking){try{TTS&&TTS.stop()}catch(e){}window.speechSynthesis&&speechSynthesis.cancel();btnIdle(speaking);speaking=null}render()});
+sayTab.onclick=()=>{const el=document.getElementById('v-'+tab);const head=t(tab==='ceo'?'tabCeo':tab==='log'?'tabLog':tab==='bank'?'tabBank':'tabDash');speak(head+'. '+el.innerText.replace(/[★☆↗🔊]/g,' ').replace(/\s+/g,' ').slice(0,6000),sayTab)};
+function render(){document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));if(tab==='ceo')ceo();if(tab==='log')draw();if(tab==='bank')bdraw();if(tab==='dash')dash()}
+lang.onclick=()=>{L=L==='en'?'ar':'en';document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';lang.textContent=L==='ar'?'English':'العربية';document.title=t('title');render()};
+if(window.speechSynthesis)speechSynthesis.getVoices();
+render();
+</script></body></html>

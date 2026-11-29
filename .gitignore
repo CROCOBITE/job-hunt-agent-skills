@@ -1,0 +1,8 @@
+# Your personal data never goes to GitHub
+profile.yaml
+qa-bank.json
+applications.json
+voice.md
+*.pdf
+*.docx
+!templates/*.example.*

@@ -1,0 +1,7 @@
+[
+ {"topic":"salary_expected","question":"What is your expected salary?","variants":["Expected salary","Expected monthly salary (EGP)"],"answer":"50,000–65,000 EGP net per month, depending on the package","answer_numeric":57000,"role_family":"any","times_asked":0,"approved":true},
+ {"topic":"notice_period","question":"What is your notice period?","variants":["Notice period","When can you start?"],"answer":"1 month","role_family":"any","times_asked":0,"approved":true},
+ {"topic":"years_experience","question":"How many years of project management experience do you have?","variants":["Years of experience"],"answer":"6","role_family":"Project Manager","times_asked":0,"approved":true},
+ {"topic":"certification_pmp","question":"Do you have a PMP certification?","variants":["PMP"],"answer":"No","role_family":"Project Manager","times_asked":0,"approved":true},
+ {"topic":"english","question":"What is your English level?","variants":["English proficiency"],"answer":"C1 (fluent)","role_family":"any","times_asked":0,"approved":true}
+]

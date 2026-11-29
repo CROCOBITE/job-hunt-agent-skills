@@ -1,0 +1,41 @@
+# profile.yaml — filled by the onboarding-interview skill.
+# Keep your real copy PRIVATE (it is in .gitignore). This file is a fictional example.
+name: Sara Ahmed
+email: sara.ahmed.example@gmail.com
+phone_main: "+20 100 000 0000"
+phone_other: ""
+city: Alexandria
+country: Egypt
+linkedin: linkedin.com/in/sara-ahmed-example
+cvs:
+  project_manager: "Sara Ahmed - Project Manager CV.pdf"
+  scrum_master: "Sara Ahmed - Scrum Master CV.pdf"
+  product_owner: "Sara Ahmed - Product Owner CV.pdf"
+targets:
+  role_families: [Project Manager, Scrum Master, Product Owner]
+  work_mode: [remote, hybrid]
+  onsite_cities: [Alexandria]
+  countries_allowed: [Egypt]          # where you can legally work
+  needs_residency_skip: true          # skip jobs that require residency elsewhere
+  job_types: [full-time, freelance]
+  min_contract_months: 6
+  exclude_fields: [construction, sales-only, QA testing]
+numbers:
+  salary_currency: EGP
+  salary_basis: net_monthly
+  current_salary: 40000               # or: ask_each_time
+  expected_range: [50000, 65000]
+  numeric_field_value: 57000          # used where only one number is allowed
+  hourly_rate_usd: 12
+  notice_period: "1 month"
+  years_total: 9
+  years_in_target_role: 6
+  certifications: []                  # e.g. [PMP, PSM I] — only real ones
+  languages: {Arabic: native, English: C1}
+  degree: "BSc Computer Engineering, Alexandria University, 2016"
+rules:
+  sites: [LinkedIn, Wuzzuf, Bayt, Indeed]
+  max_per_site_per_day: 12
+  ask_before_submit: false
+  voice_questions: candidate_records
+  never: [create accounts, type passwords, solve CAPTCHAs]
